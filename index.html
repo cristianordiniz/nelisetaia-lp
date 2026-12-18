@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Ciência de Envelhecer Bem · Aula gratuita com Nelise Taia · 7 de janeiro</title>
+<meta name="claude:search" content="Landing page animada de captação para uma aula online gratuita sobre envelhecimento saudável. Tem tela de abertura, malha de triângulos que reage ao mouse, títulos gigantes que se revelam ao rolar, seção de rolagem horizontal, cartões empilhados, prato interativo e formulário de inscrição com contagem regressiva. Visual editorial ousado em branco, cinza, laranja e azul-acinzentado. Também conhecida como página de inscrição de webinar ou página de lançamento.">
+<meta name="description" content="Aula online e gratuita com a nutricionista Nelise Taia: como construir um modo de vida que favoreça sua força, autonomia e qualidade de vida depois dos 60. 7 de janeiro de 2027, às 19h.">
+<meta property="og:title" content="A Ciência de Envelhecer Bem · Aula gratuita">
+<meta property="og:description" content="Com a nutricionista Nelise Taia. 7 de janeiro, às 19h (Brasília). Inscrição gratuita.">
+<meta name="theme-color" content="#25343D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Montserrat:ital,wght@1,500&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+<!-- ═══ PIXEL / ANALYTICS: cole aqui o código do Meta Pixel e GA4 ═══ -->
+
+<style>
+:root{
+  --forest:#25343D; --green:#3F5666; --paper:#FFFFFF; --paper2:#F1F3F4; --ink:#2A363D;
+  --orange:#E0834B; --teal:#829DAE; --navy:#4B6275; --yellow:#EFC1A6; --sage:#C1CFD8;
+  --display:'Jost',system-ui,sans-serif; --sans:'Instrument Sans',system-ui,sans-serif; --hand:'Caveat',cursive;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1320px,100% - 56px);margin-inline:auto}
+.d{font-family:var(--display)}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* split-text masks */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wi{display:inline-block;will-change:transform}
+.sw{display:inline-block}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block;will-change:transform}
+
+/* typography */
+.kick{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:14px}
+.kick::before{content:"";width:34px;height:2px;background:currentColor}
+h2.big{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,7vw,6.6rem);line-height:.92;letter-spacing:-.025em;}
+.out{color:transparent;-webkit-text-stroke:2px currentColor}
+.or{color:var(--orange)}
+
+/* buttons */
+.btn{--bg:var(--orange);--fg:var(--ink);position:relative;display:inline-flex;align-items:center;gap:18px;padding:7px 7px 7px 30px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:700;font-size:1.05rem;text-decoration:none;overflow:hidden;isolation:isolate;white-space:nowrap;will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--paper)}
+.btn .t{position:relative;transition:color .3s}
+.btn .ar{width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:background .4s,transform .5s var(--ease)}
+.btn:hover .ar{background:var(--orange);color:var(--ink);transform:rotate(-45deg)}
+.btn .ar svg{width:22px;height:22px}
+.btn.block{width:100%;justify-content:space-between}
+.btn.light{--bg:var(--paper)}
+.btn.light::before{background:var(--orange)}
+.btn.light:hover{color:var(--ink)}
+.btn.light:hover .ar{background:var(--ink);color:var(--paper)}
+
+/* cursor */
+.cur,.ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9998;border-radius:50%;display:none}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--orange)}
+.ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s}
+.ring.hov{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.has-cursor .cur,.has-cursor .ring{display:block}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary{cursor:none}
+
+/* progress */
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;z-index:9000}
+
+/* preloader */
+.pre{position:fixed;inset:0;background:var(--forest);z-index:10000;display:grid;place-items:center;color:var(--paper)}
+.pre svg{overflow:visible}
+.pre .cnt{position:absolute;right:4vw;bottom:3vh;font-family:var(--display);font-weight:500;font-size:clamp(5rem,16vw,14rem);line-height:.8;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.pre .cap{position:absolute;left:4vw;bottom:4vh;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:20px 0;transition:background .4s,padding .4s,backdrop-filter .4s;color:var(--ink)}
+.nav.solid{background:rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(42,54,61,.08);backdrop-filter:blur(14px);padding:12px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:46px;height:42px}
+.brand b{font-family:var(--display);font-weight:300;font-size:1.3rem;letter-spacing:.14em;line-height:1;color:#6F7676}
+.brand small{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:500;font-size:.82rem;color:var(--orange);margin-top:5px;letter-spacing:.04em}
+.nav .r{display:flex;align-items:center;gap:22px}
+.nav .when{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:10px}
+.live{width:9px;height:9px;border-radius:50%;background:#58E08F;animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(88,224,143,0)}0%{box-shadow:0 0 0 0 rgba(88,224,143,.7)}}
+.nav .btn{padding:5px 5px 5px 22px;font-size:.92rem}
+.nav .btn .ar{width:38px;height:38px}
+
+/* ═════ HERO ═════ */
+.hero{position:relative;background:#fff;color:var(--ink);min-height:100svh;padding:130px 0 80px;overflow:hidden;display:flex;align-items:center}
+.mesh{position:absolute;inset:0;z-index:0}
+.mesh canvas{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.72),transparent 65%);z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,4vw,70px);align-items:center;width:min(1380px,100% - 56px)}
+.hero .kick{color:var(--orange);margin-bottom:26px}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(3.5rem,9.4vw,9.4rem);line-height:.88;letter-spacing:-.025em}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero h1 .v{color:var(--orange);position:relative;display:inline-block}
+.hero h1 .v svg{position:absolute;left:0;bottom:-.07em;width:100%;height:.2em;overflow:visible}
+.hero h1 .v path{stroke:var(--teal);stroke-width:7;fill:none;stroke-linecap:round}
+.hero .sub{max-width:46ch;font-size:1.22rem;color:#46555D;margin:34px 0 36px}
+.hero .sub b{color:var(--ink);font-weight:600}
+.facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:42px;padding-top:26px;border-top:1px solid rgba(42,54,61,.18)}
+.facts div{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#566770;font-weight:600}
+.facts b{display:block;font-family:var(--display);font-size:1.6rem;letter-spacing:-.025em;text-transform:none;color:var(--ink);font-weight:500;margin-top:2px;line-height:1.1}
+.sticker{position:absolute;right:-44px;top:-110px;width:132px;height:132px;z-index:3;pointer-events:none}
+.sticker .spin{animation:spin 18s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sticker text{font-family:var(--sans);font-size:17px;font-weight:700;fill:var(--ink);letter-spacing:2px}
+.formside{position:relative}
+.note{position:absolute;left:-12px;top:-58px;font-family:var(--hand);font-size:2rem;color:var(--orange);transform:rotate(-7deg);z-index:3;line-height:1}
+.note svg{position:absolute;left:96%;top:42%;width:80px;height:60px;overflow:visible}
+.note path{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round}
+
+/* form card */
+.card{background:var(--paper);color:var(--ink);border-radius:6px;border:1px solid #E1E6E9;box-shadow:0 40px 80px -34px rgba(42,54,61,.38);padding:clamp(24px,2.6vw,36px);position:relative}
+.card h3{font-family:var(--display);font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:1;margin-bottom:6px;}
+.card .s{color:#566770;font-size:.98rem;margin-bottom:18px;line-height:1.45}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.cd div{background:var(--forest);color:var(--paper);border-radius:4px;padding:11px 4px 8px;text-align:center;overflow:hidden}
+.cd b{display:block;font-family:var(--display);font-weight:500;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.cd span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.field{margin-bottom:13px}
+.field label.l{display:block;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.field input[type=text],.field input[type=tel]{width:100%;padding:15px 16px;border:2px solid var(--ink);border-radius:6px;background:#fff;font:inherit;font-size:1.08rem;transition:box-shadow .25s,border-color .25s}
+.field input:focus{outline:none;box-shadow:5px 5px 0 var(--orange)}
+.field.err input{border-color:#C0392B;box-shadow:5px 5px 0 rgba(192,57,43,.35)}
+.em{display:none;color:#B03020;font-size:.82rem;margin-top:5px;font-weight:600}
+.field.err .em{display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:11px 4px;border:2px solid var(--ink);border-radius:6px;font-size:.8rem;font-weight:700;line-height:1.2;transition:all .25s}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:.82rem;color:#566770;line-height:1.4;margin:4px 0 18px}
+.consent input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.fine{font-size:.76rem;color:#566770;text-align:center;margin-top:12px}
+.ok{display:none}
+.card.done form,.card.done .cd,.card.done .s,.card.done h3.t1{display:none}
+.card.done .ok{display:block}
+.ok .tick{width:76px;height:76px;margin-bottom:14px}
+.ok .tick circle{fill:var(--orange)}
+.ok .tick path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .6s .3s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok h3{font-size:2.1rem;margin-bottom:10px}
+.ok ol{list-style:none;counter-reset:s;margin:14px 0 20px}
+.ok li{counter-increment:s;display:flex;gap:14px;padding:11px 0;border-top:2px solid var(--ink);font-size:.98rem;line-height:1.4}
+.ok li::before{content:counter(s);font-family:var(--display);font-weight:500;color:var(--orange);font-size:1.4rem;line-height:1}
+.ok .btn{--bg:#25D366}
+.ok .btn .ar svg{width:24px;height:24px}
+
+/* ═════ MARQUEE ═════ */
+.mq{overflow:hidden;white-space:nowrap;padding:26px 0;background:var(--orange);color:var(--ink);border-block:2px solid var(--ink);position:relative;z-index:2}
+.mq.b{background:var(--paper);padding:10px 0 22px;border-top:0}
+.mq .tr{display:inline-flex;will-change:transform}
+.mq span{font-family:var(--display);font-weight:500;font-size:clamp(3.4rem,8vw,7.4rem);line-height:1;letter-spacing:-.025em;text-transform:uppercase;padding-right:.5em;display:inline-flex;align-items:center;gap:.5em}
+.mq span::after{content:"";width:.34em;height:.34em;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%);flex:none}
+.mq.b span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mq.b span::after{background:var(--teal)}
+
+/* ═════ MANIFESTO ═════ */
+.mani{background:var(--navy);color:var(--paper);padding:clamp(100px,16vw,220px) 0}
+.mani .kick{color:var(--yellow);margin-bottom:40px}
+.mani p{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,5.6vw,5.4rem);line-height:1.02;letter-spacing:-.025em;max-width:20ch}
+.mani p mark{background:none;color:var(--orange)}
+.mani .sub{font-family:var(--sans);font-weight:400;font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:0;line-height:1.55;max-width:50ch;margin-top:50px;color:#B6C0D2;font-variation-settings:normal}
+
+/* ═════ SCENES (horizontal) ═════ */
+.hs{background:var(--paper);overflow:hidden;position:relative}
+.hs-in{height:100vh;display:flex;align-items:center;position:relative}
+.hs-track{display:flex;align-items:stretch;gap:2vw;padding:0 6vw;will-change:transform;height:72vh}
+.hs-intro{flex:none;width:min(46vw,640px);display:flex;flex-direction:column;justify-content:center;padding-right:3vw}
+.hs-intro h2{margin:20px 0 26px}
+.hs-intro p{font-size:1.2rem;color:#46555D;max-width:36ch}
+.pn{flex:none;width:min(66vw,980px);border-radius:8px;padding:clamp(26px,3.2vw,52px);position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.pn .n{font-family:var(--display);font-weight:500;font-size:clamp(7rem,18vw,18rem);line-height:.75;letter-spacing:-.025em;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.28;position:absolute;right:3vw;top:3vw}
+.pn svg.art{width:clamp(120px,17vw,260px);height:auto;fill:none;stroke:currentColor;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative}
+.pn svg.art *{stroke-dasharray:1;stroke-dashoffset:0}
+.pn h3{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,5.2vw,5rem);line-height:.92;letter-spacing:-.025em;max-width:12ch;position:relative}
+.pn p{font-size:1.14rem;max-width:34ch;margin-top:16px;opacity:.88;position:relative}
+.pn.c1{background:var(--green);color:var(--paper)}
+.pn.c2{background:var(--orange);color:var(--ink)}
+.pn.c3{background:var(--yellow);color:var(--ink)}
+.pn.c4{background:var(--teal);color:var(--ink)}
+.pn.c5{background:var(--navy);color:var(--paper)}
+.hs-close{flex:none;width:min(40vw,520px);display:flex;flex-direction:column;justify-content:center;padding:0 3vw}
+.hs-close p{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.8vw,3.6rem);line-height:.98;letter-spacing:-.025em;}
+.hs-close p em{font-style:normal;color:var(--orange)}
+.hs-bar{position:absolute;left:6vw;right:6vw;bottom:5vh;height:3px;background:rgba(42,54,61,.15)}
+.hs-bar i{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
+
+/* ═════ LEARN ═════ */
+.learn{background:var(--forest);color:var(--paper);padding:clamp(90px,12vw,170px) 0;position:relative;overflow:hidden}
+.learn .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:start}
+.learn .stk{position:sticky;top:120px}
+.learn .kick{color:var(--yellow)}
+.learn h2{margin:22px 0 26px}
+.learn .lead{color:#B9C8D2;font-size:1.2rem;max-width:40ch;margin-bottom:38px}
+.big75{font-family:var(--display);font-weight:500;font-size:clamp(6rem,14vw,13rem);line-height:.8;letter-spacing:-.025em;color:var(--orange);margin-bottom:40px;}
+.big75 small{font-size:.22em;letter-spacing:.02em;color:var(--paper);font-weight:700;margin-left:.3em;text-transform:uppercase;font-variation-settings:normal}
+.tl{list-style:none;position:relative;padding-left:0}
+.tl::before,.tl .fill{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(255,255,255,.14)}
+.tl .fill{background:var(--orange);transform:scaleY(0);transform-origin:50% 0}
+.tl li{padding:0 0 70px 56px;position:relative}
+.tl li:last-child{padding-bottom:0}
+.tl .sn{position:absolute;left:-1px;top:0;transform:translateX(-0);font-family:var(--display);font-weight:500;font-size:1rem;display:none}
+.tl h3{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,3.2vw,3rem);line-height:.98;letter-spacing:-.025em;margin-bottom:12px;color:rgba(255,255,255,.28);transition:color .6s var(--ease);}
+.tl p{color:rgba(185,200,210,.3);font-size:1.08rem;max-width:44ch;transition:color .6s var(--ease)}
+.tl .mn{display:inline-block;margin-top:14px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(239,193,166,.3);transition:color .6s}
+.tl li::before{content:attr(data-n);position:absolute;left:-23px;top:2px;width:46px;height:46px;border-radius:50%;background:var(--forest);border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:var(--display);font-weight:500;color:rgba(255,255,255,.4);transition:all .5s var(--ease);z-index:1}
+.tl li.on::before{background:var(--orange);border-color:var(--orange);color:var(--ink);transform:scale(1.15)}
+.tl li.on h3{color:var(--paper)}
+.tl li.on p{color:#B9C8D2}
+.tl li.on .mn{color:var(--yellow)}
+
+/* ═════ PILARES (stack) ═════ */
+.pil{background:var(--paper);padding:clamp(90px,12vw,170px) 0 clamp(60px,8vw,120px)}
+.pil .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:70px}
+.pil .kick{color:var(--green)}
+.pil h2{margin-top:20px}
+.pil .hd p{max-width:34ch;color:#46555D;font-size:1.15rem}
+.stack{position:relative}
+.pc{position:sticky;height:min(68vh,620px);border-radius:10px;padding:clamp(26px,3.6vw,56px);margin-bottom:5vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-content:space-between;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.pc .no{font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:.2em}
+.pc h3{font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,9vw,9rem);line-height:.84;letter-spacing:-.025em;grid-column:1;align-self:end}
+.pc .tx{grid-column:2;grid-row:1/3;align-self:end;max-width:38ch}
+.pc .tx p{font-size:1.2rem;line-height:1.5}
+.pc .tx ul{list-style:none;margin-top:22px;display:grid;gap:10px;font-weight:600}
+.pc .tx li{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:2px solid currentColor}
+.pc .gl{position:absolute;right:-4%;top:-14%;width:min(52%,520px);opacity:.14;pointer-events:none}
+.pc.k1{background:var(--green);color:var(--paper)}
+.pc.k2{background:var(--orange);color:var(--ink)}
+.pc.k3{background:var(--teal);color:var(--ink)}
+.pc.k4{background:var(--navy);color:var(--paper)}
+.motto{margin-top:6vh;font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,4vw,3.6rem);letter-spacing:-.025em;text-align:center;line-height:1}
+.motto em{font-style:normal;color:var(--orange)}
+
+/* ═════ PFE ═════ */
+.pfe{background:var(--yellow);color:var(--ink);position:relative;overflow:hidden}
+.pfe-in{min-height:100vh;display:flex;align-items:center;padding:100px 0}
+.pfe .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.pfe .kick{color:var(--ink)}
+.pfe h2{margin:20px 0 24px}
+.pfe .lead{font-size:1.2rem;max-width:40ch;margin-bottom:34px}
+.pi{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:18px 0;border-top:2px solid var(--ink);transition:opacity .5s}
+.pi i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid var(--ink)}
+.pi b{font-family:var(--display);font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:1;display:block}
+.pi small{font-size:1rem}
+.plate{width:min(560px,100%,68vh);margin-inline:auto;overflow:visible}
+.plate text{font-family:var(--display);font-weight:500;fill:#fff;letter-spacing:-.025em;pointer-events:none}
+.pfe .fn{font-size:.9rem;margin-top:22px;opacity:.8}
+
+/* ═════ ABOUT ═════ */
+.about{background:var(--navy);color:var(--paper);padding:clamp(90px,12vw,170px) 0;overflow:hidden;position:relative}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
+.ph{position:relative;max-width:470px;aspect-ratio:4/5;background:var(--forest);overflow:hidden;border-radius:999px 999px 14px 14px;border:7px solid var(--orange)}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%}
+.ph .lab{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);z-index:1;padding:24px}
+.ph .lab b{display:block;font-family:var(--display);font-size:8rem;color:rgba(255,255,255,.18);letter-spacing:-.025em;line-height:.9}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;z-index:2}
+.cnt20{position:absolute;right:-18px;bottom:8%;z-index:3;background:var(--orange);color:var(--ink);padding:16px 24px 14px;border-radius:6px;transform:rotate(4deg)}
+.cnt20 b{font-family:var(--display);font-weight:500;font-size:4rem;line-height:.85;letter-spacing:-.025em;display:block}
+.cnt20 b span{font-size:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:none}
+.cnt20 span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.about .kick{color:var(--yellow)}
+.about h2{margin:20px 0 28px}
+.about p.b{font-size:1.2rem;color:#C0CADA;max-width:52ch;margin-bottom:16px}
+.about p.b strong{color:var(--paper)}
+.about blockquote{font-family:var(--display);font-weight:500;font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.02;letter-spacing:-.025em;margin-top:34px;color:var(--yellow);max-width:22ch;}
+
+/* ═════ WHO ═════ */
+.who{background:var(--paper);padding:clamp(90px,12vw,160px) 0}
+.who .hd{margin-bottom:60px}
+.who .kick{color:var(--green)}
+.who h2{margin-top:20px}
+.wf{display:flex;gap:10px;height:min(66vh,600px)}
+.wp{flex:1;border-radius:10px;padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;transition:flex .8s var(--ease)}
+.wp:hover,.wp:focus-within{flex:2.1}
+.wp .ag{font-family:var(--display);font-weight:500;font-size:clamp(4.5rem,10vw,10rem);line-height:.8;letter-spacing:-.025em;}
+.wp .ag small{font-size:.42em;letter-spacing:-.025em}
+.wp h3{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.4vw,2.4rem);line-height:.98;letter-spacing:-.025em;margin-bottom:10px}
+.wp p{font-size:1.04rem;max-width:34ch;line-height:1.45;opacity:.0;max-height:0;transition:opacity .5s .1s,max-height .6s var(--ease)}
+.wp:hover p,.wp:focus-within p{opacity:.92;max-height:200px}
+.wp .sh{margin-top:18px;align-self:flex-start;display:none}
+.wp:hover .sh,.wp:focus-within .sh{display:inline-flex}
+.wp.a{background:var(--teal);color:var(--ink)}
+.wp.b{background:var(--orange);color:var(--ink)}
+.wp.c{background:var(--forest);color:var(--paper)}
+.wp.c .sh{--bg:#25D366}
+
+/* ═════ FAQ ═════ */
+.faq{background:var(--paper2);padding:clamp(90px,12vw,160px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,7vw,110px)}
+.faq .kick{color:var(--green)}
+.faq h2{margin:20px 0 24px}
+.faq .lead{font-size:1.15rem;color:#46555D;max-width:32ch}
+.q{border-top:2px solid var(--ink)}
+.q:last-child{border-bottom:2px solid var(--ink)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 0;font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.05;letter-spacing:-.025em}
+.q .pm{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);position:relative;transition:transform .5s var(--ease),background .3s}
+.q .pm::before,.q .pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:.4s}
+.q .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.open .pm{background:var(--orange);transform:rotate(135deg)}
+.q .a{height:0;overflow:hidden}
+.q .a p{padding:0 70px 28px 0;font-size:1.12rem;color:#3A4A53;line-height:1.65;max-width:56ch}
+
+/* ═════ FINAL ═════ */
+.fin{background:var(--forest);color:var(--paper);position:relative;overflow:hidden;padding:clamp(90px,12vw,160px) 0}
+.fin .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center;width:min(1380px,100% - 56px)}
+.fin .kick{color:var(--yellow)}
+.fin h2{margin:22px 0 28px;font-size:clamp(3.2rem,9vw,9rem)}
+.fin .lead{color:#B9C8D2;font-size:1.25rem;max-width:42ch}
+.fin .mesh{z-index:0;opacity:.8}
+.fin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,rgba(37,52,61,.45),transparent 65%);z-index:1;pointer-events:none}
+
+footer{background:#18242B;color:var(--sage);padding:60px 0 0;overflow:hidden;font-size:.9rem;line-height:1.7}
+footer .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding-bottom:40px}
+footer b{display:block;color:var(--paper);font-family:var(--display);font-size:1.3rem;margin-bottom:6px;letter-spacing:-.025em}
+footer a{color:var(--yellow)}
+footer .lg{font-size:.78rem;color:#7F95A1;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;grid-column:1/-1}
+footer .wm{font-family:var(--display);font-weight:500;font-size:clamp(9rem,34vw,32rem);line-height:.74;letter-spacing:-.025em;text-align:center;color:rgba(255,255,255,.05);margin-bottom:-.12em;user-select:none;white-space:nowrap}
+
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:950;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(37,52,61,.94);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .5s var(--ease);display:none}
+.sticky-cta.show{transform:none}
+.sticky-cta .btn{width:100%;justify-content:space-between}
+
+.cf{position:fixed;width:16px;height:16px;z-index:9999;pointer-events:none;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ═════ RESPONSIVE ═════ */
+@media (max-width:1000px){
+  body{font-size:17px}
+  .hero .wrap,.learn .wrap,.pfe .wrap,.about .wrap,.faq .wrap,.fin .wrap,footer .row{grid-template-columns:1fr}
+  .hero{padding:110px 0 60px;align-items:flex-start}
+  .sticker{width:104px;height:104px;right:-6px;top:-54px}
+  .note{display:none}
+  .nav .when{display:none}
+  .learn .stk{position:static}
+  .hs-in{height:auto;display:block;padding:70px 0}
+  .hs-track{flex-direction:column;height:auto;padding:0 20px;gap:14px}
+  .hs-intro,.hs-close{width:100%;padding:0 0 20px}
+  .pn{width:100%;min-height:420px}
+  .hs-bar{display:none}
+  .pc{position:relative!important;top:auto!important;height:auto;min-height:420px;grid-template-columns:1fr;gap:24px}
+  .pc .tx{grid-column:1;grid-row:auto}
+  .wf{flex-direction:column;height:auto}
+  .wp{min-height:300px}.wp p{opacity:.92;max-height:none}.wp .sh{display:inline-flex}
+  .sticky-cta{display:block}
+  .about .cnt20{right:10px}
+  .ph{max-width:440px}
+  .q .a p{padding-right:0}
+  .pfe-in{padding:80px 0}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 36px,1320px)}
+  .hero .wrap,.fin .wrap{width:min(100% - 36px,1380px)}
+  .seg span{font-size:.72rem}
+  .cd b{font-size:1.5rem}
+  .facts{gap:22px}
+  .btn{font-size:1rem;padding-left:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm4.500 12.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-1.400-.7-2.300-1.200-3.200-2.700-.2-.3.200-.3.700-1.100.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.800-.7 2.800.4 1.200 1.200 2.300 2.500 3.500 1.700 1.500 3 2 4.100 2.300.9.300 2.100.2 2.700-.5.200-.4.400-1 .3-1.200-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="mark" viewBox="-2 -2 104 96">
+      <path d="M50 13.700 18.900 32.900 50 42.900Z" fill="#E0834B"/><path d="M50 13.700 80.800 33.200 50 42.900Z" fill="#829DAE"/><path d="M18.900 32.900 50 42.900 50 91Z" fill="#829DAE"/><path d="M50 42.900 80.800 33.200 50 91Z" fill="#E0834B"/>
+      <g fill="none" stroke="#7F8584" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 43.400 7.900 13.200 28.400 0 50 13.700 71 0 91.600 13.700 99.500 43.400 50 91Z"/><path d="M28.400 0 18.900 32.900 7.900 13.200M18.900 32.900 0 43.400M18.900 32.900 50 13.700 80.800 33.200 71 0M80.800 33.200 91.600 13.700M80.800 33.200 99.500 43.400M18.900 32.900 50 42.900 80.800 33.200M50 13.700V91M18.900 32.900 50 91 80.800 33.200"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="prog" id="prog"></div>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
+
+<!-- preloader -->
+<div class="pre" id="pre">
+  <svg viewBox="-2 -2 104 96" id="preMark" style="width:150px;height:140px">
+    <path class="pp" d="M50 13.700 18.900 32.900 50 42.900Z" fill="#E0834B"/><path class="pp" d="M50 13.700 80.800 33.200 50 42.900Z" fill="#829DAE"/><path class="pp" d="M18.900 32.900 50 42.900 50 91Z" fill="#829DAE"/><path class="pp" d="M50 42.900 80.800 33.200 50 91Z" fill="#E0834B"/>
+    <path class="pp" d="M0 43.400 7.900 13.200 28.400 0 50 13.700 71 0 91.600 13.700 99.500 43.400 50 91Z" fill="none" stroke="#C4C6C5" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+  <div class="cap">Método MDV · Modo de Vida</div>
+  <div class="cnt" id="preCnt">0</div>
+</div>
+
+<!-- nav -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Método MDV"><svg><use href="#mark"/></svg><div><b>NELISE TAIA</b><small>Nutrição 60+</small></div></a>
+    <div class="r">
+      <span class="when"><span class="live"></span>07.01 · 19h</span>
+      <a class="btn" href="#inscricao" data-mag data-go><span class="t">Inscreva-se</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═════ HERO ═════ -->
+<header class="hero" id="topo">
+  <div class="mesh"><canvas data-mesh></canvas></div>
+  <div class="wrap">
+    <div class="hcopy">
+      <div class="kick" id="hKick">Aula online ao vivo · Gratuita</div>
+      <h1 aria-label="A vida que você quer continuar vivendo.">
+        <span class="ln"><span>A vida que</span></span>
+        <span class="ln"><span>você quer</span></span>
+        <span class="ln"><span class="o">continuar</span></span>
+        <span class="ln"><span class="v">vivendo.<svg viewBox="0 0 400 20" preserveAspectRatio="none" id="hUnder"><path d="M4 12C70 2 130 18 200 9S330 14 396 5" pathLength="1"/></svg></span></span>
+      </h1>
+      <p class="sub" id="hSub">Viajar. Receber os netos. Cuidar da sua casa. Fazer as próprias escolhas. Descubra com a nutricionista <b>Nelise Taia</b> como construir hoje um <b>modo de vida</b> que protege a sua força e a sua autonomia depois dos 60.</p>
+      <a class="btn" href="#inscricao" data-mag data-go id="hBtn"><span class="t">Quero minha vaga</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+      <div class="facts" id="hFacts">
+        <div>Data<b>7 de janeiro</b></div><div>Horário<b>19h · Brasília</b></div><div>Formato<b>Online, ao vivo</b></div>
+      </div>
+    </div>
+
+    <div class="formside" id="hForm">
+      <svg class="sticker" id="sticker" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="#EFC1A6"/>
+        <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <g class="spin"><text><textPath href="#circ" textLength="440" lengthAdjust="spacing">AULA GRATUITA ✦ 07 JAN ✦ 19H ✦ AO VIVO ✦</textPath></text></g>
+        <path d="M70 118 130 82M94 82h36v36" fill="none" stroke="#2A363D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 100 100)"/>
+      </svg>
+      <div class="note" id="hNote">de graça, viu?<svg viewBox="0 0 80 60"><path d="M4 8C34 0 66 14 70 50M58 40l12 12 8-16"/></svg></div>
+      <div class="card" data-card>
+        <h3 class="t1">Garanta o seu lugar</h3>
+        <p class="s">O link da aula chega direto no seu WhatsApp.</p>
+        <div class="cd" data-cd><div><b data-d>00</b><span>dias</span></div><div><b data-h>00</b><span>horas</span></div><div><b data-m>00</b><span>min</span></div><div><b data-s>00</b><span>seg</span></div></div>
+        <form novalidate data-form>
+          <div class="field"><label class="l" for="n1">Seu nome</label><input type="text" id="n1" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"><div class="em">Digite seu nome.</div></div>
+          <div class="field"><label class="l" for="t1">WhatsApp com DDD</label><input type="tel" id="t1" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 99999-9999"><div class="em">Digite um WhatsApp válido, com DDD.</div></div>
+          <div class="field"><label class="l">Você é…</label><div class="seg">
+            <label><input type="radio" name="perfil1" value="60+" checked><span>60 anos<br>ou mais</span></label>
+            <label><input type="radio" name="perfil1" value="45-59"><span>De 45<br>a 59 anos</span></label>
+            <label><input type="radio" name="perfil1" value="familiar"><span>Filho(a) ou<br>familiar</span></label></div></div>
+          <label class="consent"><input type="checkbox" name="consent"><span>Aceito receber o link da aula e conteúdos da Nelise Taia pelo WhatsApp. Posso sair quando quiser.</span></label>
+          <button class="btn block" type="submit" data-mag><span class="t">Quero minha vaga gratuita</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
+          <p class="fine">Não pedimos senha nem cartão.</p>
+        </form>
+        <div class="ok" role="status" aria-live="polite">
+          <svg class="tick" viewBox="0 0 76 76"><circle cx="38" cy="38" r="38"/><path d="m22 39 11 11 21-23"/></svg>
+          <h3>Vaga garantida, <span data-nome>você</span>!</h3>
+          <ol><li>Entre no grupo do WhatsApp da aula. É por lá que enviamos o link.</li><li>Anote: <b>quinta-feira, 7 de janeiro, às 19h</b> (Brasília).</li><li>Precisou de ajuda? Responda no grupo que nossa equipe te orienta.</li></ol>
+          <a class="btn block" data-wa-group href="#" target="_blank" rel="noopener"><span class="t">Entrar no grupo do WhatsApp</span><span class="ar"><svg><use href="#i-wa"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═════ MARQUEES ═════ -->
+<div class="mq" data-mq="-1"><div class="tr"><span>Dieta é modo de vida</span><span>Alimentação</span><span>Exercício</span><span>Descanso</span><span>Emoção</span><span>Dieta é modo de vida</span><span>Alimentação</span><span>Exercício</span><span>Descanso</span><span>Emoção</span></div></div>
+
+<!-- ═════ MANIFESTO ═════ -->
+<section class="mani">
+  <div class="wrap">
+    <div class="kick">Um convite para pensar</div>
+    <p data-scrub>Pense no que você quer continuar fazendo daqui a vinte anos. <mark>Viajar.</mark> <mark>Brincar com os netos.</mark> Sair com os amigos. Cuidar da sua casa. <mark>Fazer as suas próprias escolhas.</mark></p>
+    <p class="sub" data-fade>O cuidado com esse futuro começa nos hábitos que você constrói hoje. E é exatamente isso que vamos aprender juntos.</p>
+  </div>
+</section>
+
+<!-- ═════ SCENES ═════ -->
+<section class="hs" id="hs">
+  <div class="hs-in">
+    <div class="hs-track" id="hsTrack">
+      <div class="hs-intro">
+        <div class="kick" style="color:var(--green)">A vida que você quer</div>
+        <h2 class="big" data-split>Continuar<br><span class="or">vivendo.</span></h2>
+        <p data-fade>Saúde não é só ausência de doença. É poder seguir fazendo, com disposição, o que dá sentido aos seus dias.</p>
+      </div>
+      <article class="pn c1"><span class="n">01</span>
+        <svg class="art" viewBox="0 0 48 48"><path pathLength="1" d="M41 7 6 20l12 5 5 12L41 7Z"/><path pathLength="1" d="m18 25 23-18"/></svg>
+        <div><h3>Viajar sem limite de passos</h3><p>Conhecer lugares novos com energia para o passeio inteiro.</p></div></article>
+      <article class="pn c2"><span class="n">02</span>
+        <svg class="art" viewBox="0 0 48 48"><circle pathLength="1" cx="17" cy="15" r="6"/><circle pathLength="1" cx="34" cy="21" r="4.5"/><path pathLength="1" d="M5 40c0-8 5-13 12-13s12 5 12 13M28 40c0-5 3-8 6-8s8 3 8 8"/></svg>
+        <div><h3>Brincar com os netos</h3><p>Abaixar, levantar, correr atrás. Sem pedir ajuda.</p></div></article>
+      <article class="pn c3"><span class="n">03</span>
+        <svg class="art" viewBox="0 0 48 48"><path pathLength="1" d="M12 8h12l-1 14a5 5 0 0 1-10 0L12 8Z"/><path pathLength="1" d="M18 27v12M12 40h12"/><path pathLength="1" d="M30 14h9l-1 11a4 4 0 0 1-7 0l-1-11Z"/><path pathLength="1" d="M34.500 29v9M30 39h9"/></svg>
+        <div><h3>Sair com os amigos</h3><p>Aceitar o convite e ficar até o fim da conversa.</p></div></article>
+      <article class="pn c4"><span class="n">04</span>
+        <svg class="art" viewBox="0 0 48 48"><path pathLength="1" d="M6 23 24 8l18 15"/><path pathLength="1" d="M10 20v20h28V20"/><path pathLength="1" d="M20 40V28h8v12"/></svg>
+        <div><h3>Cuidar da sua casa</h3><p>Seguir no comando da sua rotina, do seu jeito.</p></div></article>
+      <article class="pn c5"><span class="n">05</span>
+        <svg class="art" viewBox="0 0 48 48"><circle pathLength="1" cx="16" cy="28" r="9"/><path pathLength="1" d="m23 22 18-14M35 14l5 5M29 18l4 4"/></svg>
+        <div><h3>Fazer as suas próprias escolhas</h3><p>Decidir por você. Essa é a verdadeira autonomia.</p></div></article>
+      <div class="hs-close"><p>Tudo começa nos <em>hábitos de hoje.</em></p></div>
+    </div>
+    <div class="hs-bar"><i id="hsBar"></i></div>
+  </div>
+</section>
+
+<div class="mq b" data-mq="1" aria-hidden="true"><div class="tr"><span>Ciência de envelhecer bem</span><span>Nelise Taia</span><span>Método MDV</span><span>Ciência de envelhecer bem</span><span>Nelise Taia</span><span>Método MDV</span></div></div>
+
+<!-- ═════ LEARN ═════ -->
+<section class="learn">
+  <div class="wrap">
+    <div class="stk">
+      <div class="kick">O que você vai aprender</div>
+      <h2 class="big" data-split>Ciência explicada <span class="or">sem complicação.</span></h2>
+      <p class="lead" data-fade>Sem termos difíceis e sem listas proibidas. Você entende o que acontece com o seu corpo e o que fazer com isso no dia a dia.</p>
+      <div class="big75"><span id="c75">0</span><small>minutos</small></div>
+      <a class="btn" href="#inscricao" data-mag data-go><span class="t">Quero participar</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <ol class="tl" id="tl">
+      <span class="fill" id="tlFill"></span>
+      <li data-n="1"><h3>Como o corpo muda depois dos 60</h3><p>As mudanças do organismo, as necessidades nutricionais dessa fase e por que preservar a massa muscular é tão importante para a sua independência.</p><span class="mn">15 minutos</span></li>
+      <li data-n="2"><h3>Os quatro pilares do Método MDV</h3><p>Alimentação, exercício físico, descanso e emoção: o que cada um faz pela sua saúde e como eles se completam.</p><span class="mn">15 minutos</span></li>
+      <li data-n="3"><h3>O PFE na prática</h3><p>O Prato Feito Escolhido aplicado em refeições reais, para você ter autonomia na hora de escolher o que comer.</p><span class="mn">15 minutos</span></li>
+      <li data-n="4"><h3>O seu próximo passo</h3><p>Como transformar o que aprendeu em rotina e como a Nelise pode te acompanhar. Com tempo para suas perguntas.</p><span class="mn">Perguntas ao final</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════ PILARES ═════ -->
+<section class="pil">
+  <div class="wrap">
+    <div class="hd">
+      <div><div class="kick">O método</div><h2 class="big" data-split>Dieta é<br><span class="or">modo de vida.</span></h2></div>
+      <p data-fade>Quatro pilares que trabalham juntos. Não adianta cuidar de um e esquecer dos outros.</p>
+    </div>
+    <div class="stack" id="stack">
+      <article class="pc k1" style="top:100px"><span class="no">PILAR 01</span>
+        <svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+        <h3>Alimen&shy;tação</h3><div class="tx"><p>Em vez de seguir cardápios prontos para sempre, você aprende a montar as suas refeições com segurança, usando o Prato Feito Escolhido.</p><ul><li>Escolhas conscientes, sem proibições</li><li>Funciona em casa, no restaurante e na festa</li></ul></div></article>
+      <article class="pc k2" style="top:128px"><span class="no">PILAR 02</span>
+        <svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+        <h3>Exercício</h3><div class="tx"><p>O movimento que preserva a sua força e a sua mobilidade é o que sustenta a sua independência nas tarefas do dia a dia.</p><ul><li>Foco em capacidade funcional</li><li>Combina com a sua rotina e o seu ritmo</li></ul></div></article>
+      <article class="pc k3" style="top:156px"><span class="no">PILAR 03</span>
+        <svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <h3>Descanso</h3><div class="tx"><p>É durante o descanso que o organismo se recupera. Dormir bem faz parte do cuidado com a saúde, tanto quanto o que vai no prato.</p><ul><li>Hábitos para um sono melhor</li><li>Recuperação como parte da rotina</li></ul></div></article>
+      <article class="pc k4" style="top:184px"><span class="no">PILAR 04</span>
+        <svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M12 20s-8-5-8-11a4.5 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/></svg>
+        <h3>Emoção</h3><div class="tx"><p>Hábito que dura é hábito que cabe na sua vida. Cuidar da relação com a comida e com você mesmo faz a mudança se sustentar.</p><ul><li>Mudança sem culpa e sem pressão</li><li>Constância no lugar de perfeição</li></ul></div></article>
+    </div>
+    <p class="motto" data-fade>Método MDV. <em>Dieta é modo de vida.</em></p>
+  </div>
+</section>
+
+<!-- ═════ PFE ═════ -->
+<section class="pfe" id="pfe">
+  <div class="pfe-in">
+    <div class="wrap">
+      <svg class="plate" id="plate" viewBox="0 0 480 480" role="img" aria-label="Prato dividido em proteína, carboidrato e colorido">
+        <circle id="pRing" cx="240" cy="240" r="228" fill="#fff" stroke="#2A363D" stroke-width="4"/>
+        <g class="pw" data-i="0"><path d="M240 240 240 40A200 200 0 0 1 413.200 340Z" fill="#E0834B"/><text x="340" y="172" font-size="30" text-anchor="middle">Proteína</text></g>
+        <g class="pw" data-i="1"><path d="M240 240 413.200 340A200 200 0 0 1 66.800 340Z" fill="#4B6275"/><text x="240" y="402" font-size="30" text-anchor="middle">Carboidrato</text></g>
+        <g class="pw" data-i="2"><path d="M240 240 66.800 340A200 200 0 0 1 240 40Z" fill="#829DAE"/><text x="140" y="172" font-size="30" text-anchor="middle" style="fill:#2A363D">Colorido</text></g>
+        <g id="pHub"><circle cx="240" cy="240" r="44" fill="#EFC1A6" stroke="#2A363D" stroke-width="4"/><text x="240" y="250" font-size="26" text-anchor="middle" style="fill:#2A363D">PFE</text></g>
+      </svg>
+      <div>
+        <div class="kick">Ferramenta central</div>
+        <h2 class="big" data-split>PFE: o Prato Feito <span style="color:var(--navy)">Escolhido.</span></h2>
+        <p class="lead" data-fade>Uma forma simples de organizar a sua refeição e decidir, com segurança, o que colocar no prato. Na aula, você vê o PFE em ação com refeições reais.</p>
+        <div class="pi" data-pi="0"><i style="background:#E0834B"></i><div><b>Proteína</b><small>Base para preservar a sua força</small></div></div>
+        <div class="pi" data-pi="1"><i style="background:#4B6275"></i><div><b>Carboidrato</b><small>Energia para o seu dia</small></div></div>
+        <div class="pi" data-pi="2" style="border-bottom:2px solid var(--ink)"><i style="background:#829DAE"></i><div><b>Colorido</b><small>Variedade e vida no prato</small></div></div>
+        <p class="fn">A aplicação é sempre individualizada. Na aula você entende a lógica do método.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ ABOUT ═════ -->
+<section class="about">
+  <div class="wrap">
+    <div style="position:relative;max-width:470px;width:100%">
+      <div class="ph" id="ph"><canvas data-mesh data-mesh-static></canvas><div class="lab"><div><b>NT</b>Foto da Nelise<br>assets/nelise.jpg</div></div><img id="phImg" src="assets/nelise.jpg" alt="Nelise Taia, nutricionista" onerror="this.remove()"></div>
+      <div class="cnt20"><b><span id="c20">0</span>+</b><span>anos de prática</span></div>
+    </div>
+    <div>
+      <div class="kick">Quem conduz a aula</div>
+      <h2 class="big" data-split>Nelise <span class="or">Taia</span></h2>
+      <p class="b" data-fade>Nutricionista dedicada à saúde da pessoa madura. Em mais de duas décadas de atendimento, Nelise viu de perto o que realmente faz diferença na vida de quem quer envelhecer com independência.</p>
+      <p class="b" data-fade>Dessa experiência nasceu o <strong>Método MDV: Modo de Vida</strong>. Uma metodologia própria, com ferramentas práticas que devolvem ao aluno a autonomia sobre as próprias escolhas.</p>
+      <blockquote data-fade>“Ajudo a turma 60+ a escolher seus alimentos com alegria e autonomia.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ WHO ═════ -->
+<section class="who">
+  <div class="wrap">
+    <div class="hd"><div class="kick">Para quem é</div><h2 class="big" data-split>Uma aula para<br><span class="or">toda a família.</span></h2></div>
+    <div class="wf">
+      <article class="wp a" tabindex="0"><div class="ag">60<small>+</small></div><div><h3>Quem quer seguir independente</h3><p>Para preservar disposição, independência e qualidade de vida, com informação clara e no seu tempo.</p></div></article>
+      <article class="wp b" tabindex="0"><div class="ag">45<small>–59</small></div><div><h3>Quem quer se preparar</h3><p>Para cuidar do organismo agora e construir um envelhecimento mais saudável lá na frente.</p></div></article>
+      <article class="wp c" tabindex="0"><div class="ag">♥</div><div><h3>Filhos e familiares</h3><p>Para ajudar os pais a construírem hábitos que favoreçam a saúde e a autonomia deles. Inscreva-se junto e compartilhe.</p>
+        <a class="btn sh" data-share href="#" target="_blank" rel="noopener"><span class="t">Enviar para meus pais</span><span class="ar"><svg><use href="#i-wa"/></svg></span></a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ FAQ ═════ -->
+<section class="faq">
+  <div class="wrap">
+    <div><div class="kick">Dúvidas frequentes</div><h2 class="big" data-split>Ficou com <span class="or">dúvida?</span></h2><p class="lead" data-fade>Se ainda precisar de ajuda, nossa equipe te orienta pelo WhatsApp.</p></div>
+    <div>
+      <div class="q"><button aria-expanded="false">A aula é realmente gratuita?<span class="pm"></span></button><div class="a"><p>Sim. A inscrição e a participação na aula são gratuitas. Não pedimos dados de cartão nem senha em nenhum momento da inscrição.</p></div></div>
+      <div class="q"><button aria-expanded="false">Não tenho prática com celular. Vou conseguir assistir?<span class="pm"></span></button><div class="a"><p>Vai. Enviamos o link pelo WhatsApp, com um passo a passo simples, e a nossa equipe ajuda quem precisar. No dia e na hora da aula, é só tocar no link.</p></div></div>
+      <div class="q"><button aria-expanded="false">Posso pedir ajuda ao meu filho ou filha?<span class="pm"></span></button><div class="a"><p>Pode, e é uma ótima ideia. Familiares também podem se inscrever, acompanhar a aula junto e ajudar com o acesso.</p></div></div>
+      <div class="q"><button aria-expanded="false">É uma dieta pronta?<span class="pm"></span></button><div class="a"><p>Não. A aula ensina a lógica por trás das escolhas, para você ter autonomia. Não é um cardápio único para todo mundo.</p></div></div>
+      <div class="q"><button aria-expanded="false">Preciso parar o acompanhamento com meu médico ou nutricionista?<span class="pm"></span></button><div class="a"><p>De forma alguma. A aula tem caráter educativo e não substitui a orientação clínica individualizada. Continue seguindo as orientações dos seus profissionais de saúde.</p></div></div>
+      <div class="q"><button aria-expanded="false">Como recebo o link da aula?<span class="pm"></span></button><div class="a"><p>Pelo WhatsApp, no número que você informar na inscrição, com lembretes antes da aula começar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ FINAL ═════ -->
+<section class="fin" id="inscricao">
+  <div class="mesh"><canvas data-mesh></canvas></div>
+  <div class="wrap">
+    <div>
+      <div class="kick">Quinta-feira · 7 de janeiro · 19h</div>
+      <h2 class="big" data-split>Vem com a <span class="or">gente?</span></h2>
+      <p class="lead" data-fade>Em vez de “quanto quero emagrecer?”, que tal “que vida quero continuar vivendo?”. Venha descobrir como construir essa resposta, um hábito de cada vez.</p>
+    </div>
+    <div>
+      <div class="card" data-card>
+        <h3 class="t1">Reserve a sua vaga</h3>
+        <p class="s">Leva menos de um minuto. 100% gratuito.</p>
+        <div class="cd" data-cd><div><b data-d>00</b><span>dias</span></div><div><b data-h>00</b><span>horas</span></div><div><b data-m>00</b><span>min</span></div><div><b data-s>00</b><span>seg</span></div></div>
+        <form novalidate data-form>
+          <div class="field"><label class="l" for="n2">Seu nome</label><input type="text" id="n2" name="nome" autocomplete="name" placeholder="Como podemos te chamar?"><div class="em">Digite seu nome.</div></div>
+          <div class="field"><label class="l" for="t2">WhatsApp com DDD</label><input type="tel" id="t2" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 99999-9999"><div class="em">Digite um WhatsApp válido, com DDD.</div></div>
+          <div class="field"><label class="l">Você é…</label><div class="seg">
+            <label><input type="radio" name="perfil2" value="60+" checked><span>60 anos<br>ou mais</span></label>
+            <label><input type="radio" name="perfil2" value="45-59"><span>De 45<br>a 59 anos</span></label>
+            <label><input type="radio" name="perfil2" value="familiar"><span>Filho(a) ou<br>familiar</span></label></div></div>
+          <label class="consent"><input type="checkbox" name="consent"><span>Aceito receber o link da aula e conteúdos da Nelise Taia pelo WhatsApp. Posso sair quando quiser.</span></label>
+          <button class="btn block" type="submit" data-mag><span class="t">Quero minha vaga gratuita</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
+          <p class="fine">Não pedimos senha nem cartão.</p>
+        </form>
+        <div class="ok" role="status" aria-live="polite">
+          <svg class="tick" viewBox="0 0 76 76"><circle cx="38" cy="38" r="38"/><path d="m22 39 11 11 21-23"/></svg>
+          <h3>Vaga garantida, <span data-nome>você</span>!</h3>
+          <ol><li>Entre no grupo do WhatsApp da aula. É por lá que enviamos o link.</li><li>Anote: <b>quinta-feira, 7 de janeiro, às 19h</b> (Brasília).</li><li>Precisou de ajuda? Responda no grupo.</li></ol>
+          <a class="btn block" data-wa-group href="#" target="_blank" rel="noopener"><span class="t">Entrar no grupo do WhatsApp</span><span class="ar"><svg><use href="#i-wa"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><b>Método MDV · Modo de Vida</b>A vida que você quer continuar vivendo.<br>Nelise Taia · Nutricionista · CRN1 3643<br>Nutrição 60+</div>
+      <div><b>Fale com a equipe</b>Dúvidas sobre inscrição ou acesso: <a data-support href="#">chame no WhatsApp</a><br>Instagram: <a href="https://www.instagram.com/nelisetaia/" target="_blank" rel="noopener">@nelisetaia</a></div>
+      <p class="lg">Este conteúdo tem caráter exclusivamente educativo e não substitui consulta, diagnóstico ou tratamento individualizado com médico ou nutricionista. Os resultados variam de pessoa para pessoa. Seus dados são usados apenas para o envio do link da aula e de conteúdos relacionados, conforme a LGPD, e você pode pedir a exclusão a qualquer momento. © 2027 Nelise Taia · Página criada pela VOYA Solutions.</p>
+    </div>
+  </div>
+  <div class="wm" aria-hidden="true">MDV</div>
+</footer>
+
+<div class="sticky-cta" id="sticky"><a href="#inscricao" class="btn" data-go><span class="t">Quero minha vaga gratuita</span><span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ═══ CONFIGURAÇÃO · edite aqui ═══ */
+const CONFIG = {
+  eventDate: '2027-01-07T19:00:00-03:00',
+  webhookUrl: '',        // URL do webhook (RD Station, Make, Zapier, planilha...). Vazio = só simula.
+  whatsappGroupUrl: '',  // https://chat.whatsapp.com/XXXX
+  supportWhatsapp: '',   // número com DDI, ex: 5511999999999
+  pageUrl: location.href.split('#')[0]
+};
+
+const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
+const pre = $('#pre');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer:fine)').matches;
+let lenis = null;
+
+/* segurança: se algo falhar, nunca trava a tela de abertura */
+const failsafe = setTimeout(() => { pre.style.display = 'none'; }, 6000);
+
+/* ───────── utilidades ───────── */
+function splitWords(el, mask){
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tok => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = mask ? 'w' : 'sw';
+          if (mask){ const i = document.createElement('span'); i.className = 'wi'; i.textContent = tok; w.appendChild(i); } else w.textContent = tok;
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+  };
+  walk(el);
+  return mask ? $$('.wi', el) : $$('.sw', el);
+}
+
+/* ───────── malha de triângulos (reage ao mouse) ───────── */
+function mesh(canvas){
+  const stat = canvas.hasAttribute('data-mesh-static');
+  const ctx = canvas.getContext('2d'); const par = canvas.parentElement;
+  const pal = ['#E0834B','#E0834B','#829DAE','#829DAE','#829DAE','#EFC1A6','#EFC1A6','#C1CFD8','#808584','#C4C6C5'];
+  let w, h, tris = [], mx = -999, my = -999, tx = -999, ty = -999, last = 0, run = false, size;
+  function build(){
+    const r = par.getBoundingClientRect(); w = r.width; h = r.height;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    size = w < 700 ? 64 : 92; tris = [];
+    const cols = Math.ceil(w/size)+1, rows = Math.ceil(h/size)+1;
+    for (let r2=0;r2<rows;r2++) for (let c=0;c<cols;c++){
+      const x=c*size, y=r2*size, flip = (c+r2)%2;
+      const A = flip ? [[x,y],[x+size,y],[x+size,y+size]] : [[x,y],[x+size,y],[x,y+size]];
+      const B = flip ? [[x,y],[x+size,y+size],[x,y+size]] : [[x+size,y],[x+size,y+size],[x,y+size]];
+      [A,B].forEach(p => tris.push({p, cx:(p[0][0]+p[1][0]+p[2][0])/3, cy:(p[0][1]+p[1][1]+p[2][1])/3, col:pal[(Math.random()*pal.length)|0], ph:Math.random()*6.28, k:Math.random()}));
+    }
+    draw(performance.now());
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    if (!stat){
+      if (t - last > 2200){ tx = w*(.5+.38*Math.sin(t*.00035)); ty = h*(.5+.34*Math.cos(t*.00047)); }
+      mx += (tx-mx)*.35; my += (ty-my)*.35;
+    } else { mx = w*(.5+.3*Math.sin(t*.0004)); my = h*(.5+.3*Math.cos(t*.0005)); }
+    const R = Math.max(240, w*.22);
+    for (const q of tris){
+      const d = Math.hypot(q.cx-mx, q.cy-my), k = Math.max(0, 1-d/R);
+      q.g = Math.max((q.g||0)*.965, k);
+      const a = .04 + (Math.sin(t*.0007+q.ph)+1)*.025 + q.g*(.7+q.k*.3);
+      ctx.globalAlpha = Math.min(.95, a);
+      ctx.fillStyle = q.col;
+      ctx.beginPath(); ctx.moveTo(q.p[0][0],q.p[0][1]); ctx.lineTo(q.p[1][0],q.p[1][1]); ctx.lineTo(q.p[2][0],q.p[2][1]); ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t){ if (!run) return; draw(t); requestAnimationFrame(loop); }
+  addEventListener('pointermove', e => { const r = par.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; last = performance.now(); }, {passive:true});
+  new IntersectionObserver(es => { run = es[0].isIntersecting; if (run && !reduce) requestAnimationFrame(loop); }).observe(par);
+  new ResizeObserver(build).observe(par);
+  build();
+}
+$$('[data-mesh]').forEach(mesh);
+
+/* ───────── countdown ───────── */
+const target = new Date(CONFIG.eventDate).getTime(), pad = n => String(n).padStart(2,'0');
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  const v = { d:Math.floor(diff/864e5), h:Math.floor(diff%864e5/36e5), m:Math.floor(diff%36e5/6e4), s:Math.floor(diff%6e4/1e3) };
+  $$('[data-cd]').forEach(c => ['d','h','m','s'].forEach(k => {
+    const el = $('[data-'+k+']', c), val = pad(v[k]);
+    if (el.textContent !== val){ el.textContent = val; if (k==='s' && window.gsap && !reduce) gsap.fromTo(el,{yPercent:-45,opacity:0},{yPercent:0,opacity:1,duration:.45,ease:'power3.out'}); }
+  }));
+}
+tick(); setInterval(tick, 1000);
+
+/* ───────── máscara + formulários ───────── */
+$$('input[type=tel]').forEach(inp => inp.addEventListener('input', () => {
+  let v = inp.value.replace(/\D/g,'').slice(0,11), o = '';
+  if (v.length) o = '(' + v.slice(0,2);
+  if (v.length >= 3) o += ') ' + v.slice(2, v.length > 10 ? 7 : 6);
+  const cut = v.length > 10 ? 7 : 6; if (v.length > cut) o += '-' + v.slice(cut);
+  inp.value = o;
+}));
+const utm = {}; new URLSearchParams(location.search).forEach((v,k) => { if (/^(utm_|fbclid|gclid|ref)/.test(k)) utm[k] = v; });
+
+function confetti(x, y){
+  if (!window.gsap || reduce) return;
+  const cols = ['#E0834B','#829DAE','#EFC1A6','#4B6275','#C1CFD8'];
+  for (let i=0;i<46;i++){
+    const d = document.createElement('i'); d.className = 'cf'; d.style.background = cols[i%cols.length]; d.style.left = x+'px'; d.style.top = y+'px';
+    document.body.appendChild(d);
+    const a = Math.random()*Math.PI*2, v = 140 + Math.random()*320;
+    gsap.fromTo(d,{scale:.4+Math.random()*1.2,rotate:Math.random()*360},{x:Math.cos(a)*v,y:Math.sin(a)*v-120,rotate:'+='+(Math.random()*720-360),duration:1.1,ease:'power3.out'});
+    gsap.to(d,{y:'+=520',opacity:0,duration:1.2,delay:.7,ease:'power2.in',onComplete:()=>d.remove()});
+  }
+}
+
+$$('[data-form]').forEach(form => {
+  const card = form.closest('[data-card]');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = form.nome.value.trim(), tel = form.whatsapp.value.replace(/\D/g,'');
+    let ok = true;
+    const flag = (inp, bad) => { inp.closest('.field').classList.toggle('err', bad); if (bad) ok = false; };
+    flag(form.nome, nome.length < 2); flag(form.whatsapp, tel.length < 10);
+    const cons = form.consent.closest('.consent');
+    if (!form.consent.checked){ ok = false; cons.style.color = '#B03020'; } else cons.style.color = '';
+    if (!ok) { if (window.gsap) gsap.fromTo(card,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'}); return; }
+    const payload = { nome, whatsapp:'55'+tel, perfil: form.querySelector('input[type=radio]:checked').value, consentimento:true, origem:CONFIG.pageUrl, evento:'A Ciência de Envelhecer Bem · 07/01/2027', ...utm, ts:new Date().toISOString() };
+    const btn = form.querySelector('button[type=submit]'), tt = $('.t', btn), old = tt.textContent; btn.disabled = true; tt.textContent = 'Reservando…';
+    try {
+      if (CONFIG.webhookUrl) await fetch(CONFIG.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true});
+      else console.info('[LP] webhookUrl vazio. Lead simulado:', payload);
+    } catch(err){ console.warn('Falha no webhook', err); }
+    try { window.fbq && fbq('track','Lead'); window.dataLayer && dataLayer.push({event:'generate_lead', perfil:payload.perfil}); window.gtag && gtag('event','generate_lead'); } catch(_){}
+    $$('[data-nome]').forEach(n => n.textContent = nome.split(' ')[0]);
+    const r = btn.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2);
+    card.classList.add('done'); btn.disabled = false; tt.textContent = old;
+    if (window.gsap) gsap.from($('.ok', card).children,{y:28,opacity:0,stagger:.08,duration:.7,ease:'power3.out'});
+    const top = card.getBoundingClientRect().top + scrollY - 120; lenis ? lenis.scrollTo(top) : scrollTo({top, behavior:'smooth'});
+  });
+});
+
+$$('[data-wa-group]').forEach(a => { if (CONFIG.whatsappGroupUrl) a.href = CONFIG.whatsappGroupUrl; else a.addEventListener('click', e => e.preventDefault()); });
+$$('[data-support]').forEach(a => a.href = CONFIG.supportWhatsapp ? 'https://wa.me/'+CONFIG.supportWhatsapp : '#');
+$('[data-share]').href = 'https://wa.me/?text=' + encodeURIComponent('Achei essa aula gratuita e lembrei de você: "A Ciência de Envelhecer Bem", com a nutricionista Nelise Taia. Dia 7 de janeiro, às 19h. Inscrição aqui: ' + CONFIG.pageUrl);
+
+/* ───────── FAQ ───────── */
+$$('.q').forEach(q => {
+  const b = $('button', q), a = $('.a', q);
+  b.addEventListener('click', () => {
+    const open = q.classList.toggle('open'); b.setAttribute('aria-expanded', open);
+    $$('.q').forEach(o => { if (o !== q && o.classList.contains('open')){ o.classList.remove('open'); $('button',o).setAttribute('aria-expanded', false); gsap.to($('.a',o),{height:0,duration:.6,ease:'power3.inOut'}); } });
+    gsap.to(a,{height: open ? 'auto' : 0, duration:.6, ease:'power3.inOut', onComplete:()=>ScrollTrigger.refresh()});
+  });
+});
+
+/* sticky CTA mobile */
+const sticky = $('#sticky'), heroEl = $('#topo'), finEl = $('#inscricao');
+function stickyCheck(){
+  const past = heroEl.getBoundingClientRect().bottom < 0, r = finEl.getBoundingClientRect(), inFin = r.top < innerHeight*.7 && r.bottom > 0;
+  sticky.classList.toggle('show', past && !inFin);
+}
+addEventListener('scroll', stickyCheck, {passive:true});
+
+/* ═════════════ ANIMAÇÃO PRINCIPAL ═════════════ */
+function boot(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* rolagem suave */
+  if (window.Lenis && !reduce){
+    lenis = new Lenis({ lerp:.085, wheelMultiplier:.95, smoothWheel:true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return; e.preventDefault();
+    lenis ? lenis.scrollTo(t, {offset:-20, duration:1.6}) : t.scrollIntoView({behavior:'smooth'});
+  }));
+
+  /* cursor */
+  if (fine && !reduce){
+    document.body.classList.add('has-cursor');
+    const cur = $('#cur'), ring = $('#ring');
+    const cx = gsap.quickTo(cur,'x',{duration:.08}), cy = gsap.quickTo(cur,'y',{duration:.08}), rx = gsap.quickTo(ring,'x',{duration:.4,ease:'power3'}), ry = gsap.quickTo(ring,'y',{duration:.4,ease:'power3'});
+    addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.addEventListener('pointerover', e => ring.classList.toggle('hov', !!e.target.closest('a,button,summary,.wp,.seg label,.q')));
+  }
+
+  /* botões magnéticos */
+  if (fine && !reduce) $$('[data-mag]').forEach(el => {
+    const mx = gsap.quickTo(el,'x',{duration:.5,ease:'power3'}), my = gsap.quickTo(el,'y',{duration:.5,ease:'power3'});
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); mx((e.clientX-r.left-r.width/2)*.28); my((e.clientY-r.top-r.height/2)*.35); });
+    el.addEventListener('pointerleave', () => { mx(0); my(0); });
+  });
+
+  /* barra de progresso + nav */
+  gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+  ScrollTrigger.create({start:80,onUpdate:s=>$('#nav').classList.toggle('solid', s.scroll()>80)});
+
+  /* marquees: velocidade segue a rolagem */
+  $$('[data-mq]').forEach(m => {
+    const tr = $('.tr', m), dir = +m.dataset.mq; let x = 0, boost = 0;
+    gsap.ticker.add(() => {
+      const v = lenis ? lenis.velocity : 0; boost += (Math.min(18, Math.abs(v)) - boost)*.08;
+      x += dir * (1.1 + boost); const half = tr.scrollWidth/2;
+      if (x <= -half) x += half; if (x > 0) x -= half;
+      gsap.set(tr,{x});
+    });
+  });
+
+  /* títulos: palavras sobem da máscara */
+  $$('[data-split]').forEach(el => {
+    const ws = splitWords(el, true); gsap.set(ws,{yPercent:115});
+    ScrollTrigger.create({trigger:el,start:'top 86%',once:true,onEnter:()=>gsap.to(ws,{yPercent:0,duration:1.1,stagger:.06,ease:'power4.out'})});
+  });
+  $$('[data-fade]').forEach(el => {
+    gsap.set(el,{y:36,opacity:0});
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(el,{y:0,opacity:1,duration:1,ease:'power3.out'})});
+  });
+
+  /* manifesto: texto acende palavra por palavra */
+  $$('[data-scrub]').forEach(el => {
+    const ws = splitWords(el, false); gsap.set(ws,{opacity:.14});
+    gsap.to(ws,{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:el,start:'top 78%',end:'bottom 52%',scrub:true}});
+  });
+
+  /* contadores */
+  const counter = (sel, to) => { const o = {v:0}, el = $(sel); ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:2,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})}); };
+  counter('#c75',75); counter('#c20',20);
+
+  /* tela de cenas: rolagem horizontal */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width:1001px)', () => {
+    const track = $('#hsTrack'), dist = () => track.scrollWidth - innerWidth + 0;
+    const tween = gsap.to(track,{x:()=>-dist(),ease:'none'});
+    ScrollTrigger.create({trigger:'#hs',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,animation:tween,invalidateOnRefresh:true,
+      onUpdate:s=>gsap.set('#hsBar',{scaleX:s.progress})});
+    $$('.pn').forEach(p => {
+      gsap.fromTo($$('.art *',p),{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tween,start:'left 85%',end:'left 35%',scrub:true}});
+      gsap.fromTo($('.n',p),{xPercent:30},{xPercent:-10,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tween,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+  mm.add('(max-width:1000px)', () => {
+    $$('.pn').forEach(p => gsap.fromTo($$('.art *',p),{strokeDashoffset:1},{strokeDashoffset:0,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:p,start:'top 80%'}}));
+  });
+
+  /* linha do tempo */
+  gsap.to('#tlFill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 60%',end:'bottom 60%',scrub:true}});
+  $$('#tl li').forEach(li => ScrollTrigger.create({trigger:li,start:'top 62%',onEnter:()=>li.classList.add('on'),onLeaveBack:()=>li.classList.remove('on')}));
+
+  /* pilares: cartões empilhando */
+  mm.add('(min-width:1001px)', () => {
+    const cards = $$('.pc');
+    cards.forEach((c,i) => { if (i === cards.length-1) return;
+      gsap.to(c,{scale:.93,filter:'brightness(.62)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 88%',end:'top '+(parseInt(cards[i+1].style.top)+30)+'px',scrub:true}});
+    });
+  });
+
+  /* PFE: prato se monta na rolagem */
+  const ws = $$('.pw'), items = $$('[data-pi]');
+  ws.forEach(w => gsap.set(w,{svgOrigin:'240 240'}));
+  mm.add('(min-width:1001px)', () => {
+    gsap.set(ws,{scale:0,rotation:-50,opacity:0}); gsap.set('#pHub',{scale:0,svgOrigin:'240 240'}); gsap.set(items,{opacity:.22});
+    gsap.set('#pRing',{scale:.2,svgOrigin:'240 240',opacity:0});
+    const tl = gsap.timeline({scrollTrigger:{trigger:'#pfe',start:'top top',end:'+=2000',pin:true,scrub:1}});
+    tl.to('#pRing',{scale:1,opacity:1,duration:1,ease:'power3.out'});
+    ws.forEach((w,i) => { tl.to(w,{scale:1,rotation:0,opacity:1,duration:1,ease:'back.out(1.4)'},'>-.1').to(items[i],{opacity:1,duration:.4},'<.3'); });
+    tl.to('#pHub',{scale:1,duration:.8,ease:'back.out(2.2)'}).to('#plate',{rotation:360,svgOrigin:'240 240',duration:2.2,ease:'power2.inOut'},'<').to({},{duration:.6});
+    return () => { gsap.set([...ws,'#pHub','#pRing',...items,'#plate'],{clearProps:'all'}); };
+  });
+  mm.add('(max-width:1000px)', () => {
+    gsap.from('#plate',{scale:.7,rotation:-40,opacity:0,duration:1.2,ease:'back.out(1.4)',scrollTrigger:{trigger:'#plate',start:'top 85%'}});
+  });
+
+  /* foto: revela e faz paralaxe */
+  const ph = $('#ph'); gsap.set(ph,{clipPath:'inset(100% 0 0 0)'});
+  ScrollTrigger.create({trigger:ph,start:'top 85%',once:true,onEnter:()=>gsap.to(ph,{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'power4.inOut'})});
+  const pi = $('#phImg'); if (pi) gsap.fromTo(pi,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:ph,start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.cnt20',{scale:0,rotation:-20,duration:1,ease:'back.out(2)',scrollTrigger:{trigger:'.cnt20',start:'top 90%'}});
+
+  /* rodapé: monograma sobe */
+  gsap.from('.wm',{yPercent:30,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+
+/* ───────── abertura ───────── */
+function intro(){
+  const L = $$('.hero h1 .ln > span');
+  gsap.set(L,{yPercent:115}); gsap.set(['#hKick','#hSub','#hBtn','#hFacts'],{y:30,opacity:0}); gsap.set('#hForm .card',{y:70,opacity:0});
+  gsap.set('#sticker',{scale:0,rotation:-90}); gsap.set('#hNote',{opacity:0,y:10}); gsap.set('#nav',{yPercent:-100});
+  gsap.set('#hUnder path',{strokeDasharray:1,strokeDashoffset:1});
+  const tl = gsap.timeline({delay:.05});
+  tl.to('#nav',{yPercent:0,duration:.9,ease:'power4.out'},0)
+    .to('#hKick',{y:0,opacity:1,duration:.8,ease:'power3.out'},0)
+    .to(L,{yPercent:0,duration:1.3,stagger:.1,ease:'power4.out'},0.05)
+    .to('#hUnder path',{strokeDashoffset:0,duration:1,ease:'power2.inOut'},1)
+    .to(['#hSub','#hBtn','#hFacts'],{y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'},.55)
+    .to('#hForm .card',{y:0,opacity:1,duration:1.2,ease:'power4.out'},.45)
+    .to('#sticker',{scale:1,rotation:0,duration:1.2,ease:'back.out(1.6)'},.9)
+    .to('#hNote',{opacity:1,y:0,duration:.7},1.3);
+}
+
+function start(){
+  clearTimeout(failsafe);
+  const pp = $$('.pp'), cnt = $('#preCnt');
+  gsap.set(pp,{transformOrigin:'50% 50%'});
+  const o = {v:0};
+  const tl = gsap.timeline({onComplete:() => { pre.style.display='none'; }});
+  tl.from(pp,{x:()=>gsap.utils.random(-260,260),y:()=>gsap.utils.random(-260,260),rotation:()=>gsap.utils.random(-220,220),scale:0,opacity:0,duration:1.3,stagger:.07,ease:'expo.out'},0)
+    .to(o,{v:100,duration:1.7,ease:'power2.inOut',onUpdate:()=>cnt.textContent=Math.round(o.v)},0)
+    .to('#preMark',{rotation:360,scale:1.25,duration:.9,ease:'power3.inOut',transformOrigin:'50% 50%'},1.5)
+    .to(pre,{yPercent:-100,duration:1,ease:'power4.inOut'},2.15)
+    .add(intro,2.45);
+  try { boot(); } catch(e){ console.error(e); }
+}
+
+if (window.gsap && window.ScrollTrigger && !reduce){
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]) : Promise.resolve()).then(start);
+} else { clearTimeout(failsafe); pre.style.display = 'none'; if (window.gsap){ try{ boot(); }catch(e){} } }
+</script>
+</body>
+</html>
