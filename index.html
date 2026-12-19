@@ -806,7 +806,7 @@ $$('[data-form]').forEach(form => {
     const payload = { nome, whatsapp:'55'+tel, perfil: form.querySelector('input[type=radio]:checked').value, consentimento:true, origem:CONFIG.pageUrl, evento:'A Ciência de Envelhecer Bem · 07/01/2027', ...utm, ts:new Date().toISOString() };
     const btn = form.querySelector('button[type=submit]'), tt = $('.t', btn), old = tt.textContent; btn.disabled = true; tt.textContent = 'Reservando…';
     try {
-      if (CONFIG.webhookUrl) await fetch(CONFIG.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true});
+      if (CONFIG.webhookUrl) await fetch(CONFIG.webhookUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true});
       else console.info('[LP] webhookUrl vazio. Lead simulado:', payload);
     } catch(err){ console.warn('Falha no webhook', err); }
     try { window.fbq && fbq('track','Lead'); window.dataLayer && dataLayer.push({event:'generate_lead', perfil:payload.perfil}); window.gtag && gtag('event','generate_lead'); } catch(_){}
