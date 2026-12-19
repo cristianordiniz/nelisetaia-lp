@@ -1,8 +1,8 @@
 /**
  * Recebe os leads da LP e grava na planilha.
  * Como usar:
- * 1. Crie uma planilha Google nova (ex.: "Leads Aula MDV").
- * 2. Extensões > Apps Script. Apague o que estiver lá e cole este arquivo.
+ * 1. Cole este arquivo em um projeto novo do Apps Script.
+ * 2. Rode a função setup() uma vez: ela cria a planilha de leads.
  * 3. Implantar > Nova implantação > tipo "App da Web".
  *    Executar como: Eu.  Quem tem acesso: Qualquer pessoa.
  * 4. Autorize quando o Google pedir e copie a URL que termina em /exec.
@@ -15,17 +15,18 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = getPlanilha();
     const sh = ss.getSheetByName(ABA) || ss.insertSheet(ABA);
     if (sh.getLastRow() === 0) {
       sh.appendRow(CABECALHO);
       sh.setFrozenRows(1);
       sh.getRange(1, 1, 1, CABECALHO.length).setFontWeight('bold');
+      sh.getRange('C:C').setNumberFormat('@');
     }
     sh.appendRow([
       Utilities.formatDate(new Date(d.ts || Date.now()), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm:ss'),
       String(d.nome || '').slice(0, 120),
-      "'" + String(d.whatsapp || '').replace(/\D/g, '').slice(0, 15),
+      String(d.whatsapp || '').replace(/\D/g, '').slice(0, 15),
       d.perfil || '',
       d.consentimento ? 'Sim' : 'Não',
       d.origem || '',
@@ -38,6 +39,22 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Cria a planilha na primeira execução e reaproveita nas seguintes. */
+function getPlanilha() {
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create('Leads Aula MDV - Nelise Taia');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
+/** Rode uma vez manualmente para criar a planilha e ver o link no log. */
+function setup() {
+  const ss = getPlanilha();
+  Logger.log(ss.getUrl());
 }
 
 function doGet() {
